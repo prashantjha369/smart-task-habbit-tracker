@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Task Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 40px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .top-bar {
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 8px 14px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-right: 5px;
+        }
+
+        .btn-add { background-color: #4CAF50; color: white; }
+        .btn-undo { background-color: #ff9800; color: white; }
+        .btn-edit { background-color: #2196F3; color: white; }
+        .btn-delete { background-color: #f44336; color: white; }
+        .btn-complete { background-color: #9c27b0; color: white; }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .actions a {
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📋 Smart Student Task Tracker</h1>
+
+<div class="top-bar">
+    <a href="{% url 'add_task' %}" class="btn btn-add">+ Add Task</a>
+    <a href="{% url 'undo_task' %}" class="btn btn-undo">↩ Undo Last Complete</a>
+</div>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for task in tasks %}
+    <tr>
+        <td class="{% if task.completed %}completed{% endif %}">
+            {{ task.title }}
+        </td>
+        <td>{{ task.priority }}</td>
+        <td>
+            {% if task.completed %}
+                ✅ Completed
+            {% else %}
+                ❌ Pending
+            {% endif %}
+        </td>
+            <td class="actions">
+            {% if not task.completed %}
+                <a href="{% url 'complete_task' task.id %}" class="btn btn-complete">Complete</a>
+            {% endif %}
+            <a href="{% url 'edit_task' task.id %}" class="btn btn-edit">Edit</a>
+            <a href="{% url 'delete_task' task.id %}" class="btn btn-delete">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No tasks added yet.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

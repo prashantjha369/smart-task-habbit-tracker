@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="POST" action="{% url 'add_task' %}">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Title" required><br><br>
+    <textarea name="description" placeholder="Description"></textarea><br><br>
+
+    <select name="priority">
+        <option value="HIGH">High</option>
+        <option value="MEDIUM">Medium</option>
+        <option value="LOW">Low</option>
+    </select><br><br>
+
+    <button type="submit">Add Task</button>
+</form>
+{% endblock %}
